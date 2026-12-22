@@ -3,231 +3,411 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AWS IAM & EC2 | Cloud Project</title>
+<title>AWS Cloud Project | Lathika Sri</title>
+
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:Arial,sans-serif;background:#f3f6fb;color:#172033;line-height:1.6}
-header{background:linear-gradient(120deg,#101d3d,#174a85);color:white;padding:48px 20px;text-align:center}
-header h1{font-size:clamp(27px,5vw,42px);margin-bottom:10px}
-header p{color:#dbeafe}
-nav{background:#10264b;padding:14px;display:flex;justify-content:center;gap:20px;flex-wrap:wrap;position:sticky;top:0;z-index:5}
-nav a{color:white;text-decoration:none;font-size:14px;font-weight:bold}
-nav a:hover{color:#93c5fd}
-.container{max-width:1100px;margin:auto;padding:25px 18px}
-.welcome,.panel,.card{background:white;border-radius:14px;padding:23px;margin-bottom:20px;box-shadow:0 4px 18px #0f172a0d}
-h2{color:#174a85;margin-bottom:13px}
-h3{margin-bottom:8px;color:#1e3a5f}
-p{margin-bottom:10px}
-input,textarea{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:8px;margin:8px 0;font:inherit}
-button,.btn{display:inline-block;border:0;background:#1761b1;color:white;padding:11px 17px;border-radius:8px;cursor:pointer;text-decoration:none;font-weight:bold;margin:5px 3px}
-button:hover,.btn:hover{background:#103f7b}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
-.card{margin:0}
-.card p{color:#536174;font-size:14px}
-.tag{display:inline-block;padding:5px 10px;border-radius:20px;background:#e0edff;color:#174a85;font-size:12px;font-weight:bold;margin:4px 0}
-.status{padding:15px;border-left:5px solid #e49a27;background:#fff8e9;border-radius:8px}
-.flow{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;margin:20px 0}
-.flow span{background:#e6f0ff;padding:13px;border-radius:9px;font-weight:bold;color:#174a85}
-ul{padding-left:22px}
-li{margin:7px 0}
-.small{font-size:13px;color:#64748b}
-footer{text-align:center;background:#10264b;color:white;padding:25px;margin-top:30px}
-section{scroll-margin-top:75px;margin-bottom:25px}
-#feedbackMessage{font-weight:bold;color:#1761b1}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f3f6ff;
+ color:#10234b;
+}
+.layout{display:flex;min-height:100vh}
+.sidebar{
+ width:245px;
+ background:#071b43;
+ color:white;
+ padding:25px 15px;
+ flex-shrink:0;
+}
+.logo{text-align:center;font-size:38px;font-weight:bold;color:white}
+.logo span{color:#ff9900}
+.project{text-align:center;font-weight:bold;line-height:1.5;margin:20px 0 35px}
+nav a{
+ display:block;
+ color:white;
+ text-decoration:none;
+ padding:15px;
+ margin:7px 0;
+ border-radius:10px;
+ font-weight:bold;
+}
+nav a:hover,nav a.active{background:#2479f5}
+.tagline{
+ border-top:1px solid #60769d;
+ margin-top:30px;
+ padding:25px 5px;
+ text-align:center;
+ font-style:italic;
+}
+main{flex:1;padding:22px;min-width:0}
+.topbar{text-align:right;font-weight:bold;margin-bottom:15px}
+.hero{
+ background:linear-gradient(110deg,#071b43,#0756ad);
+ color:white;
+ padding:35px;
+ border-radius:16px;
+ margin-bottom:18px;
+}
+.hero h1{font-size:35px;margin:0 0 10px}
+.hero p{font-size:20px}
+.greeting{
+ display:inline-block;
+ border:1px solid #b6d5ff;
+ padding:12px;
+ border-radius:10px;
+}
+.cards{
+ display:grid;
+ grid-template-columns:repeat(5,minmax(0,1fr));
+ gap:14px;
+ margin:18px 0;
+}
+.card{
+ background:white;
+ border:1px solid #dce6f7;
+ border-radius:14px;
+ overflow:hidden;
+ text-align:center;
+ box-shadow:0 4px 12px #163c7510;
+}
+.card-top{
+ padding:20px;
+ color:white;
+ font-size:35px;
+}
+.iam{background:#287df4}
+.ec2{background:#39b82f}
+.security{background:#7145ef}
+.web{background:#ff9900}
+.evidence{background:#08aec3}
+.card h2{font-size:20px}
+.card p{padding:0 10px;line-height:1.4;min-height:65px}
+.card a{
+ display:inline-block;
+ margin:8px 5px 15px;
+ padding:10px 15px;
+ color:white;
+ background:#176ce7;
+ border-radius:9px;
+ text-decoration:none;
+ font-weight:bold;
+}
+.panels{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:15px;
+}
+.panel,.detail{
+ background:white;
+ border:1px solid #dce6f7;
+ border-radius:14px;
+ padding:20px;
+ margin-bottom:15px;
+}
+.panel p,.detail p,.detail li{line-height:1.6}
+.checks{
+ background:#eaf2ff;
+ padding:12px;
+ border-radius:10px;
+ line-height:1.9;
+}
+.checks div:before{content:"✓ ";color:green;font-weight:bold}
+.details{margin-top:20px}
+.detail{scroll-margin-top:15px}
+.pill{
+ display:inline-block;
+ background:#eaf2ff;
+ padding:7px 12px;
+ margin:4px;
+ border-radius:20px;
+ font-size:13px;
+ font-weight:bold;
+}
+.notice{
+ background:#fff5df;
+ border-left:4px solid orange;
+ padding:12px;
+ border-radius:7px;
+ line-height:1.5;
+}
+.evidence-links a{
+ display:block;
+ margin:12px 0;
+ color:#075dcc;
+ font-weight:bold;
+}
+footer{
+ background:#071b43;
+ color:white;
+ text-align:center;
+ padding:20px;
+ margin:20px -22px -22px;
+}
+@media(max-width:1050px){
+ .cards{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:750px){
+ .layout{display:block}
+ .sidebar{width:100%;padding:15px}
+ nav{display:flex;overflow-x:auto}
+ nav a{white-space:nowrap;padding:12px}
+ .tagline{display:none}
+ main{padding:12px}
+ .hero{padding:22px}
+ .hero h1{font-size:27px}
+ .cards{grid-template-columns:repeat(2,1fr)}
+ .panels{grid-template-columns:1fr}
+ footer{margin:20px -12px -12px}
+}
+@media(max-width:420px){
+ .cards{grid-template-columns:1fr}
+}
 </style>
 </head>
+
 <body>
+<div class="layout">
 
-<header>
-  <h1>AWS IAM & EC2 Web Server</h1>
-  <p>Cloud Computing | AWS Infrastructure | Web Server Project</p>
-  <span class="tag">Student Project Portfolio</span>
-</header>
+<aside class="sidebar">
+ <div class="logo">aws<span>⌣</span></div>
 
-<nav>
-  <a href="#home">Home</a>
-  <a href="#dashboard">Dashboard</a>
-  <a href="#iam">IAM</a>
-  <a href="#ec2">EC2</a>
-  <a href="#security">Security</a>
-  <a href="#apache">Web Server</a>
-  <a href="#docs">Evidence</a>
-</nav>
+ <div class="project">
+ AWS IAM & EC2<br>
+ Security Web Server
+ </div>
 
-<main class="container">
+ <nav>
+  <a class="active" href="#dashboard">🏠 Dashboard</a>
+  <a href="#iam">👤 IAM</a>
+  <a href="#ec2">▦ EC2</a>
+  <a href="#security">🛡 Security Groups</a>
+  <a href="#webserver">▤ Web Server</a>
+  <a href="#evidence">📄 Evidence</a>
+ </nav>
 
-<section id="home" class="welcome">
-  <h2>Welcome to My Cloud Project</h2>
-  <p>Explore an educational project covering AWS Identity and Access Management, Amazon EC2, Security Groups and Apache Web Server concepts.</p>
-  <label for="visitorName"><b>Enter your name:</b></label>
-  <input id="visitorName" type="text" placeholder="Type your name here">
-  <button onclick="welcomeUser()">Submit</button>
-  <p id="welcomeMessage" aria-live="polite"></p>
+ <div class="tagline">
+ Learn · Build · Grow<br><br>
+ ☁
+ </div>
+</aside>
+
+<main>
+
+<div class="topbar">👤 Lathika Sri</div>
+
+<section class="hero" id="dashboard">
+ <h1>Welcome to Cloud Project! 👋</h1>
+ <p>AWS IAM & EC2 Security Web Server</p>
+ <div class="greeting" id="greeting">
+  Hello! Keep Learning and Exploring AWS Cloud!
+ </div>
 </section>
 
-<section id="dashboard">
-  <h2>Project Dashboard</h2>
-  <div class="grid">
-    <div class="card">
-      <h3>IAM</h3>
-      <span class="tag">Identity & Access</span>
-      <p>Learn users, groups, roles, policies and permissions.</p>
-    </div>
-    <div class="card">
-      <h3>Amazon EC2</h3>
-      <span class="tag">Virtual Server</span>
-      <p>Understand instance configuration and cloud computing.</p>
-    </div>
-    <div class="card">
-      <h3>Security Groups</h3>
-      <span class="tag">Network Security</span>
-      <p>Understand inbound and outbound traffic rules.</p>
-    </div>
-    <div class="card">
-      <h3>Apache</h3>
-      <span class="tag">Web Server</span>
-      <p>Learn how a web server hosts and serves web pages.</p>
-    </div>
+<section class="cards">
+
+ <article class="card">
+  <div class="card-top iam">👤</div>
+  <h2>IAM</h2>
+  <p>Users, Groups, Roles, Policies & Least Privilege Principle.</p>
+  <a href="#iam">Learn More →</a>
+ </article>
+
+ <article class="card">
+  <div class="card-top ec2">▦</div>
+  <h2>EC2</h2>
+  <p>Understand cloud virtual machines and instances.</p>
+  <a href="#ec2">Learn More →</a>
+ </article>
+
+ <article class="card">
+  <div class="card-top security">🛡</div>
+  <h2>Security Groups</h2>
+  <p>Control inbound and outbound network traffic.</p>
+  <a href="#security">Learn More →</a>
+ </article>
+
+ <article class="card">
+  <div class="card-top web">▤</div>
+  <h2>Web Server</h2>
+  <p>Understand Apache Web Server and hosting.</p>
+  <a href="#webserver">Learn More →</a>
+ </article>
+
+ <article class="card">
+  <div class="card-top evidence">📄</div>
+  <h2>Evidence</h2>
+  <p>Project documentation and evidence files.</p>
+  <a href="#evidence">View Evidence →</a>
+ </article>
+
+</section>
+
+<section class="panels">
+
+ <div class="panel">
+  <h2>📊 Project Overview</h2>
+  <p>
+   This project introduces AWS IAM, Amazon EC2,
+   Security Groups and Apache Web Server concepts.
+  </p>
+  <div class="checks">
+   <div>Understand AWS Cloud Concepts</div>
+   <div>Learn Security Best Practices</div>
+   <div>Organize Project Documentation</div>
   </div>
+ </div>
+
+ <div class="panel">
+  <h2>⭐ Key Highlights</h2>
+  <p>👤 AWS IAM – Access Management</p>
+  <p>▦ Amazon EC2 – Virtual Servers</p>
+  <p>🛡 Security Groups – Network Security</p>
+  <p>▤ Apache – Web Hosting Concepts</p>
+  <p>📄 Evidence – Documentation</p>
+ </div>
+
 </section>
 
-<section id="iam" class="panel">
-  <h2>1. AWS Identity and Access Management (IAM)</h2>
-  <p>IAM helps manage access to AWS resources securely.</p>
-  <div class="grid">
-    <div class="card"><h3>IAM Users</h3><p>Identities representing people or applications that need AWS access.</p></div>
-    <div class="card"><h3>IAM Groups</h3><p>Collections of users managed with common permissions.</p></div>
-    <div class="card"><h3>IAM Roles</h3><p>Identities that provide temporary permissions to trusted entities.</p></div>
-    <div class="card"><h3>IAM Policies</h3><p>Permission documents defining allowed or denied actions.</p></div>
-  </div>
-  <p><b>Security principle:</b> Follow least privilege by granting only the permissions required.</p>
-</section>
+<section class="details">
 
-<section id="ec2" class="panel">
-  <h2>2. Amazon EC2</h2>
-  <p>Amazon Elastic Compute Cloud (EC2) provides virtual servers in the AWS cloud.</p>
+ <article class="detail" id="iam">
+  <h2>👤 AWS Identity and Access Management</h2>
+  <p>
+   IAM helps control who can access AWS resources
+   and what actions they can perform.
+  </p>
+
+  <span class="pill">Users</span>
+  <span class="pill">Groups</span>
+  <span class="pill">Roles</span>
+  <span class="pill">Policies</span>
+
+  <h3>Least Privilege Principle</h3>
+  <p>
+   Grant each user or service only the permissions
+   required to perform its task. Avoid unnecessary
+   Administrator Access and review permissions regularly.
+  </p>
+ </article>
+
+ <article class="detail" id="ec2">
+  <h2>▦ Amazon EC2</h2>
+  <p>
+   Amazon EC2 provides virtual servers in the cloud.
+   Important configuration choices include:
+  </p>
   <ul>
-    <li>Understand instance types and operating systems.</li>
-    <li>Learn key pair concepts and secure server access.</li>
-    <li>Understand instance configuration and public IP addresses.</li>
-    <li>Monitor instance state and resource usage.</li>
+   <li>Amazon Machine Image (AMI)</li>
+   <li>Instance Type</li>
+   <li>Key Pair</li>
+   <li>Storage</li>
+   <li>Network Settings</li>
   </ul>
-  <div class="status">
-    <b>EC2 connection status: Not connected to a live AWS account.</b>
-    <p class="small">This is an educational project dashboard. No real-time AWS instance status is retrieved by this page.</p>
+  <div class="notice">
+   This is an educational project website.
+   It does not connect to an AWS account or show
+   live EC2 instance status.
   </div>
-</section>
+ </article>
 
-<section id="security" class="panel">
-  <h2>3. Security Group Configuration</h2>
-  <p>Security Groups act as virtual firewalls for EC2 instances.</p>
-  <div class="grid">
-    <div class="card"><h3>SSH – Port 22</h3><p>Used for secure Linux server administration. Restrict access to trusted IP addresses.</p></div>
-    <div class="card"><h3>HTTP – Port 80</h3><p>Used for standard web traffic.</p></div>
-    <div class="card"><h3>HTTPS – Port 443</h3><p>Used for encrypted web traffic.</p></div>
-  </div>
-  <p class="small">Actual firewall rules must be configured and verified in the AWS console.</p>
-</section>
-
-<section id="apache" class="panel">
-  <h2>4. Apache Web Server</h2>
-  <p>Apache HTTP Server is software that delivers web pages to visitors through HTTP and HTTPS.</p>
-  <div class="flow">
-    <span>Visitor</span>
-    <span>→</span>
-    <span>Internet</span>
-    <span>→</span>
-    <span>EC2 Server</span>
-    <span>→</span>
-    <span>Apache</span>
-    <span>→</span>
-    <span>Web Page</span>
-  </div>
-  <p>Typical learning workflow:</p>
+ <article class="detail" id="security">
+  <h2>🛡 Security Groups</h2>
+  <p>
+   Security Groups act as virtual firewalls.
+   Inbound rules control incoming traffic.
+   Outbound rules control outgoing traffic.
+  </p>
   <ul>
-    <li>Prepare an EC2 Linux instance.</li>
-    <li>Configure the required Security Group rules.</li>
-    <li>Connect securely to the instance.</li>
-    <li>Install and configure Apache.</li>
-    <li>Place the website files in the web server directory.</li>
-    <li>Test the website using the server address.</li>
+   <li>SSH – TCP Port 22</li>
+   <li>HTTP – TCP Port 80</li>
+   <li>HTTPS – TCP Port 443</li>
   </ul>
-</section>
+  <p>
+   Allow only the ports and trusted sources required.
+   Avoid opening administrative access to everyone.
+  </p>
+ </article>
 
-<section class="panel">
-  <h2>5. Project Objectives</h2>
-  <ul>
-    <li>Understand AWS IAM and access management.</li>
-    <li>Explore EC2 instance configuration.</li>
-    <li>Learn cloud network security.</li>
-    <li>Understand Apache web server deployment.</li>
-    <li>Build and present a responsive project website.</li>
-  </ul>
-</section>
-
-<section class="panel">
-  <h2>6. Technologies Used</h2>
-  <div class="grid">
-    <div class="card"><h3>Amazon Web Services</h3><p>Cloud platform concepts</p></div>
-    <div class="card"><h3>IAM & EC2</h3><p>Access and compute services</p></div>
-    <div class="card"><h3>Apache</h3><p>Web server technology</p></div>
-    <div class="card"><h3>HTML, CSS & JavaScript</h3><p>Website structure, design and interaction</p></div>
+ <article class="detail" id="webserver">
+  <h2>▤ Apache Web Server</h2>
+  <p>
+   Apache HTTP Server is software that receives
+   HTTP requests and serves website content
+   to a visitor's browser.
+  </p>
+  <p>
+   Request Flow:<br>
+   Browser → Network / Security Group →
+   Web Server → Website Response
+  </p>
+  <div class="notice">
+   This section explains Apache deployment concepts.
+   It does not confirm that Apache is running on
+   a live EC2 instance.
   </div>
-</section>
+ </article>
 
-<section id="docs" class="panel">
-  <h2>7. Project Evidence & Documentation</h2>
-  <p>Open the project documentation files stored in the GitHub evidence folder.</p>
-  <ul>
-    <li><a href="evidence/01-IAM-Configuration.md" target="_blank">01 – IAM Configuration</a></li>
-    <li><a href="evidence/02-EC2-Configuration.md" target="_blank">02 – EC2 Configuration</a></li>
-    <li><a href="evidence/03-Security-Group.md" target="_blank">03 – Security Group</a></li>
-    <li><a href="evidence/04-Apache-Web-Server.md" target="_blank">04 – Apache Web Server</a></li>
-  </ul>
-  <p><a href="README.md" target="_blank">View GitHub README</a></p>
-</section>
+ <article class="detail" id="evidence">
+  <h2>📄 Project Evidence & Documentation</h2>
+  <p>Open the documentation in the GitHub evidence folder:</p>
 
-<section class="panel">
-  <h2>8. Project Status</h2>
-  <div class="status">
-    <p><b>Website:</b> Created as a project presentation page.</p>
-    <p><b>Documentation:</b> Files are available in the repository.</p>
-    <p><b>Live AWS infrastructure:</b> Not verified by this website.</p>
+  <div class="evidence-links">
+   <a target="_blank" href="https://github.com/Lathigasrijagannathan/aws-iam-ec2-webserver/blob/main/evidence/01-IAM-Configuration.md">
+    01 – IAM Configuration
+   </a>
+
+   <a target="_blank" href="https://github.com/Lathigasrijagannathan/aws-iam-ec2-webserver/blob/main/evidence/02-EC2-Configuration.md">
+    02 – EC2 Configuration
+   </a>
+
+   <a target="_blank" href="https://github.com/Lathigasrijagannathan/aws-iam-ec2-webserver/blob/main/evidence/03-Security-Group.md">
+    03 – Security Group
+   </a>
+
+   <a target="_blank" href="https://github.com/Lathigasrijagannathan/aws-iam-ec2-webserver/blob/main/evidence/04-Apache-Web-Server.md">
+    04 – Apache Web Server
+   </a>
+
+   <a target="_blank" href="https://github.com/Lathigasrijagannathan/aws-iam-ec2-webserver/blob/main/README.md">
+    README
+   </a>
   </div>
-</section>
 
-<section class="panel">
-  <h2>9. Feedback</h2>
-  <p>Share a comment about this project (demo form; it does not send or store responses).</p>
-  <input id="feedbackName" type="text" placeholder="Your name">
-  <textarea id="feedbackText" rows="4" placeholder="Write your feedback"></textarea>
-  <button onclick="sendFeedback()">Submit Feedback</button>
-  <p id="feedbackMessage" aria-live="polite"></p>
-</section>
+  <div class="notice">
+   Add genuine AWS screenshots and evidence when available.
+   Do not present planned steps as completed deployment.
+  </div>
+ </article>
 
-</main>
+</section>
 
 <footer>
-  <p><b>AWS IAM & EC2 Web Server Project</b></p>
-  <p>Created by J. Lathika Sri</p>
-  <p class="small">Cloud Computing Learning Project</p>
+ J. Lathika Sri | Aspiring AI Engineer |
+ AWS Cloud Learning Project ❤️
 </footer>
 
+</main>
+</div>
+
 <script>
-function welcomeUser(){
-  const name=document.getElementById("visitorName").value.trim();
-  document.getElementById("welcomeMessage").textContent=
-    name ? "Welcome, "+name+"! Thanks for visiting my project." : "Please enter your name.";
+const name = prompt("Enter your name (optional):");
+
+if(name && name.trim()){
+ document.getElementById("greeting").textContent =
+ "Hello, " + name.trim() +
+ "! 🎉 Keep Learning and Exploring AWS Cloud!";
 }
-function sendFeedback(){
-  const name=document.getElementById("feedbackName").value.trim();
-  const message=document.getElementById("feedbackText").value.trim();
-  const output=document.getElementById("feedbackMessage");
-  output.textContent=(name && message)
-    ? "Thank you, "+name+"! This demo form does not send or store your feedback."
-    : "Please enter your name and feedback.";
-}
+
+const links = document.querySelectorAll("nav a");
+
+links.forEach(link=>{
+ link.addEventListener("click",()=>{
+  links.forEach(item=>item.classList.remove("active"));
+  link.classList.add("active");
+ });
+});
 </script>
 
 </body>
